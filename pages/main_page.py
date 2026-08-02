@@ -1,10 +1,7 @@
 from pages.base_page import BasePage
 from locators.main_page_locators import MainPageLocators
-from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.keys import Keys
-from selenium.webdriver import ActionChains
-from selenium.webdriver.support.ui import WebDriverWait
+
 
 class MainPage(BasePage):
 
@@ -30,35 +27,7 @@ class MainPage(BasePage):
         )
 
     def add_ingredient_to_constructor(self):
-        ingredient = self.find(MainPageLocators.INGREDIENT)
-        constructor = self.find(MainPageLocators.CONSTRUCTOR_AREA)
-
-        self.driver.execute_script("""
-            const source = arguments[0];
-            const target = arguments[1];
-
-            const dataTransfer = new DataTransfer();
-
-            const dragStartEvent = new DragEvent('dragstart', {
-                dataTransfer: dataTransfer,
-                bubbles: true
-            });
-
-            const dropEvent = new DragEvent('drop', {
-                dataTransfer: dataTransfer,
-                bubbles: true
-            });
-
-            source.dispatchEvent(dragStartEvent);
-            target.dispatchEvent(dropEvent);
-
-            const dragEndEvent = new DragEvent('dragend', {
-                dataTransfer: dataTransfer,
-                bubbles: true
-            });
-
-            source.dispatchEvent(dragEndEvent);
-        """, ingredient, constructor)
+        self.drag_and_drop(MainPageLocators.INGREDIENT, MainPageLocators.CONSTRUCTOR_AREA)
 
     def create_order(self):
         self.click(MainPageLocators.CREATE_ORDER_BUTTON)
@@ -74,9 +43,7 @@ class MainPage(BasePage):
 
     def wait_order_success(self):
         self.wait.until(
-            EC.visibility_of_element_located(
-                (By.XPATH, "//*[contains(text(),'Ваш заказ начали готовить')]")
-            )
+            EC.visibility_of_element_located(MainPageLocators.ORDER_SUCCESS_MESSAGE)
         )
 
     def wait_order_modal_opened(self):
@@ -93,4 +60,3 @@ class MainPage(BasePage):
         return self.find(
             MainPageLocators.CREATE_ORDER_BUTTON
         ).is_enabled()
-    

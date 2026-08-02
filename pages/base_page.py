@@ -47,3 +47,41 @@ class BasePage:
     def press_escape(self):
         self.driver.find_element("tag name", "body").send_keys(Keys.ESCAPE)
     
+    def wait_until(self, condition, timeout: int = None):
+        if timeout is None:
+            return self.wait.until(condition)
+        return WebDriverWait(self.driver, timeout).until(condition)
+    
+    def drag_and_drop(self, source_locator, target_locator):
+        source = self.find(source_locator)
+        target = self.find(target_locator)
+
+        self.driver.execute_script("""
+            const source = arguments[0];
+            const target = arguments[1];
+
+            const dataTransfer = new DataTransfer();
+
+            const dragStartEvent = new DragEvent('dragstart', {
+                dataTransfer: dataTransfer,
+                bubbles: true
+            });
+
+            const dropEvent = new DragEvent('drop', {
+                dataTransfer: dataTransfer,
+                bubbles: true
+            });
+
+            source.dispatchEvent(dragStartEvent);
+            target.dispatchEvent(dropEvent);
+
+            const dragEndEvent = new DragEvent('dragend', {
+                dataTransfer: dataTransfer,
+                bubbles: true
+            });
+
+            source.dispatchEvent(dragEndEvent);
+        """, source, target)
+
+    def open_url(self, url):
+        self.driver.get(url)

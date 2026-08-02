@@ -26,6 +26,4 @@ class MainPageLocators:
 
     ORDER_NUMBER = (By.XPATH, "//h2[contains(@class,'Modal_modal__title')]")
 
-    MODAL_CLOSE_BUTTON = (By.CSS_SELECTOR, "button[class*='Modal_modal__close']")
-
-    ORDER_SUCCESS_LOCATOR = (By.XPATH, "//*[contains(text(),'Ваш заказ начали готовить')]")
+    ORDER_SUCCESS_MESSAGE  = (By.XPATH, "//*[contains(text(),'Ваш заказ начали готовить')]")
